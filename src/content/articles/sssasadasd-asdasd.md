@@ -17,6 +17,12 @@ image: /wp-content/uploads/2026/HYGg74saMAE-O4V.jpg
 imageAlt: صورة مصنع ودخان وتلوث الهواء
 imageWidth: 1024
 imageHeight: 538
+twitterTitle: شارك
+twitterDescription: شارك
+schemaDescription: شارك
+toc:
+  - id: شارك 1
+    label: "شارك 2 "
 ---
 ```html
 <div class="tba-callout" style="border-right-color:#16A6A1;background:#fff;margin-bottom:32px;">
