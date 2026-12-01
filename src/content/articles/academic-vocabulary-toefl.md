@@ -1,6 +1,6 @@
 ---
 title: "أهم 150 مفردة أكاديمية لاختبار TOEFL: استراتيجيات الحفظ والسياق العملي"
-slug: academic-vocabulary-toefl
+slug: academic-vocabulary-
 seoTitle: >-
   أهم مفردات التوفل TOEFL Vocabulary بالعربي: 150 كلمة أكاديمية شائعة | توفل
   بالعربي
