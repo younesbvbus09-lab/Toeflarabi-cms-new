@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 54" width="340" height="54" fill="none" aria-label="توفل بالعربي — TOEFL BEL ARABI">
+  <!-- Symbol / Monogram: Academic Beacon & Book Crest (Dark Version) -->
+  <g transform="translate(4, 3)">
+    <defs>
+      <linearGradient id="tbaDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#16A6A1" />
+        <stop offset="100%" stop-color="#0E7C78" />
+      </linearGradient>
+    </defs>
+    <rect width="48" height="48" rx="13" fill="url(#tbaDarkGrad)" />
+    <!-- Book Arc -->
+    <path d="M12 34 C12 34, 18 37, 24 37 C30 37, 36 34, 36 34 L36 21 C36 21, 30 23, 24 23 C18 23, 12 21, 12 21 Z" fill="#172D4B" />
+    <!-- Rising Path / Beacon -->
+    <path d="M21 37 L24 13 L27 37 Z" fill="#FFFFFF" opacity="0.95" />
+    <polygon points="24,9 27,15 21,15" fill="#F5A623" />
+    <path d="M16 27 L24 23 L32 27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75" />
+  </g>
+  <!-- Typography -->
+  <g transform="translate(62, 0)">
+    <!-- Brand Name (Arabic - White/Teal) -->
+    <text x="0" y="27" font-family="'Cairo', system-ui, sans-serif" font-weight="900" font-size="22" letter-spacing="0.5" fill="#FFFFFF">توفل <tspan fill="#16A6A1">بالعربي</tspan></text>
+    <!-- Brand Subtitle -->
+    <text x="0" y="44" font-family="'Cairo', system-ui, sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.3" fill="#A0AEC0">TOEFL BEL ARABI <tspan fill="#16A6A1">•</tspan> دليلك لاختبار TOEFL iBT</text>
+  </g>
+</svg>

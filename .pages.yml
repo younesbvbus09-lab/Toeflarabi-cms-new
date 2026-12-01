@@ -1,0 +1,582 @@
+media:
+  input: src/static/wp-content/uploads
+  output: /wp-content/uploads
+  categories: [image]
+
+content:
+  - name: articles
+    label: المقالات
+    icon: News01
+    type: collection
+    path: src/content/articles
+    filename: '{fields.slug}.md'
+    view:
+      fields: [title, category, dateModified]
+      primary: title
+      sort: [dateModified, title]
+      default:
+        sort: dateModified
+        order: desc
+    fields:
+      - name: title
+        label: عنوان المقال (H1)
+        type: string
+        required: true
+      - name: slug
+        label: الرابط (slug)
+        description: أحرف إنجليزية صغيرة وأرقام وشرطات فقط. يصبح رابط المقال /slug/.
+        type: string
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: seoTitle
+        label: عنوان SEO (title tag)
+        type: string
+        required: true
+      - name: description
+        label: وصف Meta description
+        type: text
+        required: true
+      - name: excerpt
+        label: مقتطف بطاقة الأرشيف (حوالي 123 حرفاً)
+        type: text
+        required: true
+      - name: excerptFeatured
+        label: مقتطف بطاقة الرئيسية المميزة
+        description: يُستخدم في قسم الأدلة المختارة بالرئيسية. اتركه فارغاً لاستخدام المقتطف العام.
+        type: text
+      - name: excerptLatest
+        label: مقتطف بطاقة أحدث المقالات
+        description: يُستخدم في قسم أحدث الإضافات بالرئيسية. اتركه فارغاً ليُقتطع تلقائياً.
+        type: text
+      - name: excerptRelated
+        label: مقتطف بطاقة المقالات ذات الصلة
+        description: يُستخدم في بطاقات نهاية المقالات. اتركه فارغاً ليُقتطع تلقائياً.
+        type: text
+      - name: category
+        label: التصنيف
+        type: select
+        required: true
+        options:
+          values:
+            - { value: test-guide, label: دليل الاختبار }
+            - { value: reading, label: القراءة }
+            - { value: listening, label: الاستماع }
+            - { value: speaking, label: التحدث }
+            - { value: writing, label: الكتابة }
+            - { value: grammar-vocabulary, label: القواعد والمفردات }
+            - { value: scores, label: الدرجات }
+            - { value: study-plans, label: خطط التحضير }
+            - { value: free-resources, label: موارد مجانية }
+            - { value: registration, label: التسجيل والمواعيد }
+      - name: readingTime
+        label: وقت القراءة
+        type: string
+        required: true
+        default: 10 دقائق
+      - name: updated
+        label: سنة التحديث
+        type: string
+        default: '2026'
+      - name: datePublished
+        label: تاريخ النشر (ISO 8601)
+        type: string
+        required: true
+        default: '2026-11-20T09:00:00+00:00'
+      - name: dateModified
+        label: تاريخ التعديل (ISO 8601)
+        type: string
+        required: true
+        default: '2026-11-20T14:30:00+00:00'
+      - name: image
+        label: الصورة البارزة
+        type: image
+        required: true
+      - name: imageAlt
+        label: وصف الصورة البديل
+        type: string
+      - name: imageWidth
+        label: عرض الصورة
+        type: number
+        default: 1024
+      - name: imageHeight
+        label: ارتفاع الصورة
+        type: number
+        default: 538
+      - name: twitterTitle
+        label: عنوان Twitter/X
+        type: string
+      - name: twitterDescription
+        label: وصف Twitter/X
+        type: text
+      - name: schemaDescription
+        label: وصف Schema.org
+        type: text
+      - name: toc
+        label: فهرس المحتويات
+        description: روابط الأقسام داخل المقال. يجب أن يطابق id عنوان القسم في المحتوى.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: id
+            label: معرّف القسم (id)
+            type: string
+            required: true
+          - name: label
+            label: عنوان القسم
+            type: string
+            required: true
+      - name: related
+        label: مقالات ذات صلة
+        description: اكتب روابط slug لمقالات موجودة (مثال toefl-test-day). اتركه فارغاً لاختيار مقالات من نفس التصنيف تلقائياً.
+        type: string
+        list: true
+      - name: body
+        label: محتوى المقال (HTML)
+        description: >-
+          محتوى HTML الكامل بين فهرس المحتويات وصندوق المشاركة. استخدم محرر
+          الكود للحفاظ على التنسيقات المضمنة والجداول والصناديق كما هي.
+        type: code
+        required: true
+        options:
+          format: html
+
+  - name: pages
+    label: الصفحات الثابتة
+    icon: File02
+    type: collection
+    path: src/content/pages
+    filename: '{fields.slug}.md'
+    view:
+      fields: [title, slug]
+      primary: title
+    fields:
+      - name: title
+        label: عنوان الصفحة (H1)
+        type: string
+        required: true
+      - name: slug
+        label: الرابط (slug)
+        description: أحرف إنجليزية صغيرة وأرقام وشرطات فقط. يصبح رابط الصفحة /slug/.
+        type: string
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: seoTitle
+        label: عنوان SEO (title tag)
+        type: string
+        required: true
+      - name: description
+        label: وصف Meta description
+        type: text
+        required: true
+      - name: breadcrumb
+        label: نص مسار التنقل
+        type: string
+        required: true
+      - name: heroDesc
+        label: الوصف المختصر أعلى الصفحة
+        type: text
+        required: true
+      - name: image
+        label: صورة المشاركة
+        type: image
+        required: true
+      - name: twitterTitle
+        label: عنوان Twitter/X
+        type: string
+      - name: twitterDescription
+        label: وصف Twitter/X
+        type: text
+      - name: bodyClass
+        label: class للـ body
+        type: string
+        hidden: true
+        default: page
+      - name: toolsCss
+        label: تحميل CSS الأدوات
+        type: boolean
+        default: true
+      - name: body
+        label: محتوى الصفحة (HTML)
+        description: >-
+          محتوى HTML الكامل للصفحة. استخدم محرر الكود للحفاظ على التنسيقات
+          المضمنة والجداول كما هي.
+        type: code
+        required: true
+        options:
+          format: html
+
+  - name: toolsIndex
+    label: صفحة الأدوات التفاعلية
+    icon: Wrench01
+    type: file
+    path: src/content/tools-index.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: عنوان الصفحة (H1)
+        type: string
+        required: true
+      - name: slug
+        label: الرابط (slug)
+        type: string
+        hidden: true
+        default: tools
+      - name: seoTitle
+        label: عنوان SEO (title tag)
+        type: string
+        required: true
+      - name: description
+        label: وصف Meta description
+        type: text
+        required: true
+      - name: breadcrumb
+        label: نص مسار التنقل
+        type: string
+        required: true
+      - name: heroDesc
+        label: الوصف المختصر أعلى الصفحة
+        type: text
+        required: true
+      - name: image
+        label: صورة المشاركة
+        type: image
+        required: true
+      - name: twitterTitle
+        label: عنوان Twitter/X
+        type: string
+      - name: twitterDescription
+        label: وصف Twitter/X
+        type: text
+      - name: bodyClass
+        label: class للـ body
+        type: string
+        hidden: true
+        default: page page-tools
+      - name: toolsCss
+        label: تحميل CSS الأدوات
+        type: boolean
+        default: true
+      - name: extraScripts
+        label: سكربتات إضافية
+        description: مسارات نسبية من جذر الموقع، مثل wp-content/plugins/.../tools.js
+        type: string
+        list: true
+      - name: body
+        label: محتوى الصفحة (HTML)
+        description: >-
+          محتوى HTML الكامل لصفحة الأدوات. استخدم محرر الكود للحفاظ على
+          التنسيقات المضمنة كما هي.
+        type: code
+        required: true
+        options:
+          format: html
+
+  - name: settings
+    label: إعدادات الموقع
+    icon: Settings01
+    type: group
+    items:
+      - name: home
+        label: الصفحة الرئيسية
+        type: file
+        path: src/content/home.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: seoTitle
+            label: عنوان SEO (title tag)
+            type: string
+            required: true
+          - name: description
+            label: وصف Meta description
+            type: text
+            required: true
+          - name: ogDescription
+            label: وصف Open Graph
+            type: text
+          - name: ogImage
+            label: صورة Open Graph
+            type: image
+          - name: heroTagIcon
+            label: أيقونة شارة الهيرو
+            type: string
+          - name: heroTagText
+            label: نص شارة الهيرو
+            type: string
+          - name: heroTitleHtml
+            label: عنوان الهيرو (HTML)
+            type: code
+            options:
+              format: html
+          - name: heroDescHtml
+            label: وصف الهيرو (HTML)
+            type: code
+            options:
+              format: html
+          - name: stats
+            label: أرقام الهيرو
+            type: object
+            list: true
+            fields:
+              - name: num
+                label: الرقم
+                type: string
+              - name: label
+                label: الوصف
+                type: string
+          - name: quickLinks
+            label: مسارات الانطلاق السريع
+            type: object
+            list: true
+            fields:
+              - name: href
+                label: الرابط
+                type: string
+              - name: icon
+                label: الأيقونة
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+              - name: meta
+                label: الوصف
+                type: string
+          - name: categorySection
+            label: قسم التصنيفات
+            type: object
+            fields:
+              - name: subtitle
+                label: العنوان الفرعي
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+              - name: linkLabel
+                label: نص رابط الأرشيف
+                description: استخدم {count} لعرض عدد المقالات تلقائياً.
+                type: string
+          - name: categoryOrder
+            label: ترتيب التصنيفات في الرئيسية
+            type: string
+            list: true
+          - name: featured
+            label: قسم الأدلة المختارة
+            type: object
+            fields:
+              - name: subtitle
+                label: العنوان الفرعي
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+              - name: slugs
+                label: روابط المقالات
+                type: string
+                list: true
+              - name: footer
+                label: نص أسفل البطاقة
+                type: string
+          - name: toolsBanner
+            label: بانر الأدوات التفاعلية
+            type: object
+            fields:
+              - name: tag
+                label: الشارة
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+              - name: description
+                label: الوصف
+                type: text
+              - name: buttonLabel
+                label: نص الزر
+                type: string
+              - name: buttonHref
+                label: رابط الزر
+                type: string
+          - name: latest
+            label: قسم أحدث المقالات
+            type: object
+            fields:
+              - name: subtitle
+                label: العنوان الفرعي
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+              - name: linkLabel
+                label: نص رابط الأرشيف
+                type: string
+              - name: slugs
+                label: روابط المقالات
+                type: string
+                list: true
+              - name: footer
+                label: نص أسفل البطاقة
+                type: string
+          - name: author
+            label: قسم الكاتب
+            type: object
+            fields:
+              - name: subtitle
+                label: العنوان الفرعي
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+          - name: callout
+            label: صندوق الروتين اليومي
+            type: object
+            fields:
+              - name: chip
+                label: الشارة
+                type: string
+              - name: title
+                label: العنوان
+                type: string
+              - name: text
+                label: النص
+                type: text
+              - name: buttonLabel
+                label: نص الزر
+                type: string
+              - name: buttonHref
+                label: رابط الزر
+                type: string
+
+      - name: archive
+        label: صفحة المقالات
+        type: file
+        path: src/content/archive.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: seoTitle
+            label: عنوان SEO (title tag)
+            type: string
+          - name: description
+            label: وصف Meta description
+            type: text
+          - name: ogImage
+            label: صورة Open Graph
+            type: image
+          - name: twitterTitle
+            label: عنوان Twitter/X
+            type: string
+          - name: twitterDescription
+            label: وصف Twitter/X
+            type: text
+          - name: heroTag
+            label: شارة الهيرو
+            type: string
+          - name: heroTitle
+            label: عنوان الهيرو
+            type: string
+          - name: heroDescTemplate
+            label: وصف الهيرو
+            description: استخدم {count} لعرض عدد المقالات تلقائياً.
+            type: text
+          - name: cardFooter
+            label: نص أسفل البطاقة
+            type: string
+
+      - name: categories
+        label: التصنيفات
+        type: file
+        path: src/content/categories.yml
+        list: true
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: slug
+            label: الرابط (slug)
+            type: string
+            required: true
+          - name: label
+            label: الاسم المختصر
+            type: string
+            required: true
+          - name: h1
+            label: عنوان صفحة التصنيف
+            type: string
+          - name: description
+            label: وصف صفحة التصنيف
+            type: text
+          - name: seoTitle
+            label: عنوان SEO
+            type: string
+          - name: seoDescription
+            label: وصف Meta description
+            type: text
+          - name: icon
+            label: الأيقونة
+            type: string
+          - name: homeDescription
+            label: وصف بطاقة الرئيسية
+            type: text
+
+      - name: site
+        label: بيانات الموقع والكاتب
+        type: file
+        path: src/content/site.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: name
+            label: اسم الموقع
+            type: string
+          - name: url
+            label: رابط الموقع
+            type: string
+          - name: locale
+            label: اللغة (locale)
+            type: string
+          - name: language
+            label: رمز اللغة
+            type: string
+          - name: slogan
+            label: الشعار
+            type: string
+          - name: logo
+            label: رابط الشعار
+            type: string
+          - name: websiteDescription
+            label: وصف الموقع (Schema)
+            type: text
+          - name: websiteDescriptionArticle
+            label: وصف الموقع في بيانات المقالات
+            type: text
+          - name: organizationDescription
+            label: وصف المؤسسة (Schema)
+            type: text
+          - name: author
+            label: اسم الكاتب
+            type: string
+          - name: authorJobTitle
+            label: المسمى الوظيفي
+            type: string
+          - name: authorDescription
+            label: نبذة الكاتب الكاملة
+            type: text
+          - name: authorDescriptionShort
+            label: نبذة الكاتب المختصرة
+            type: text
+          - name: authorUrl
+            label: رابط صفحة الكاتب
+            type: string
+          - name: sitemapLastmod
+            label: تاريخ آخر تحديث في Sitemap
+            type: string
+          - name: defaultImage
+            label: الصورة الافتراضية
+            type: image

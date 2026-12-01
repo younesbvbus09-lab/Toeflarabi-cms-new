@@ -1,0 +1,15 @@
+# Clean tool URL redirects
+/tools/vocabulary/          /tools/academic-vocabulary-flashcards/   301!
+/tools/vocabulary           /tools/academic-vocabulary-flashcards/   301!
+/tools/writing/             /tools/writing-practice-timer/           301!
+/tools/writing              /tools/writing-practice-timer/           301!
+/tools/sentence-builder/    /tools/build-a-sentence-game/            301!
+/tools/sentence-builder     /tools/build-a-sentence-game/            301!
+/tools/score-calculator/    /tools/toefl-score-converter/            301!
+/tools/score-calculator     /tools/toefl-score-converter/            301!
+
+# Clean static redirects
+/toefl-bilarabi/*    /:splat  301!
+
+# 404 fallback
+/*    /404.html    404
